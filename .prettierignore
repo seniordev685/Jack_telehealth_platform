@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+build
+coverage
+*.min.js
+*.min.css
+.firebase
+.firebaserc
+firebase-debug.log
+dataconnect-debug.log
+pglite-debug.log
+.git
+

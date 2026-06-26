@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the provider path
+    function isProviderOwner(providerId) {
+      return isAuthenticated() && request.auth.uid == providerId;
+    }
+    
+    // Providers can upload their own introduction videos
+    match /providers/{providerId}/{allPaths=**} {
+      // Allow read access to anyone (for public video viewing)
+      allow read: if true;
+      
+      // Allow create (upload) only if user is the provider and file is valid
+      allow create: if isProviderOwner(providerId) && 
+                      request.resource.size < 100 * 1024 * 1024 && // 100MB max
+                      request.resource.contentType.matches('video/.*');
+      
+      // Allow delete only if user is the provider
+      allow delete: if isProviderOwner(providerId);
+      
+      // Allow update (metadata changes) only if user is the provider
+      allow update: if isProviderOwner(providerId);
+    }
+    
+    // Default: deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

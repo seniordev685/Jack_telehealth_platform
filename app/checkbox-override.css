@@ -1,0 +1,14 @@
+/* Force checkbox size to be consistent */
+[data-slot='checkbox'] {
+  height: 1rem !important;
+  width: 1rem !important;
+  min-height: 1rem !important;
+  min-width: 1rem !important;
+  max-height: 1rem !important;
+  max-width: 1rem !important;
+}
+
+[data-slot='checkbox-indicator'] svg {
+  height: 0.75rem !important;
+  width: 0.75rem !important;
+}

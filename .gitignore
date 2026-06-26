@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebaserc.local
+
+# data connect
+firebase-data-connect/.dataconnect/
+firebase-data-connect/dataconnect-debug.log
+firebase-data-connect/migrations/backups/
+
+# debug logs (root level)
+pglite-debug.log
+dataconnect-debug.log
+
+# generated sdk
+src/dataconnect-generated/
+
+# test coverage
+coverage/
+.nyc_output/
+
+# ide
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# package manager lockfiles (keep only npm)
+pnpm-lock.yaml
+yarn.lock
+
+# daily report
+DAILY_REPORT.md
+DAILY_END_REPORT.md
+
+/docs
+
+/.claude
